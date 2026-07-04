@@ -1,0 +1,38 @@
+{
+  "IsolationForest": {
+    "method": "cost_optimal",
+    "cost_fn": 122,
+    "cost_fp": 10,
+    "threshold": 0.695609,
+    "precision": 0.095238,
+    "recall": 0.269231,
+    "f1": 0.140704,
+    "nb_TP": 14,
+    "nb_FP": 133,
+    "nb_FN": 38,
+    "nb_TN": 42537,
+    "total_cost": 5966.0,
+    "youden_j": 0.266114,
+    "dataset": "Kaggle CCF (test)",
+    "n_samples": 42722,
+    "n_fraud": 52
+  },
+  "VAE": {
+    "method": "cost_optimal",
+    "cost_fn": 122,
+    "cost_fp": 10,
+    "threshold": 155.795826,
+    "precision": 0.191667,
+    "recall": 0.442308,
+    "f1": 0.267442,
+    "nb_TP": 23,
+    "nb_FP": 97,
+    "nb_FN": 29,
+    "nb_TN": 42573,
+    "total_cost": 4508.0,
+    "youden_j": 0.440034,
+    "dataset": "Kaggle CCF (test)",
+    "n_samples": 42722,
+    "n_fraud": 52
+  }
+}

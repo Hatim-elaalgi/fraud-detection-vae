@@ -1,0 +1,24 @@
+# Configuration spécifique au VAE. Hérite de default.yaml.
+
+model:
+  name: vae
+  input_dim: 30        # ajusté automatiquement selon le dataset
+  latent_dim: 8
+  h1: 64               # première couche cachée encodeur/décodeur
+  h2: 32               # deuxième couche cachée
+  beta: 1.0             # beta=1 -> VAE standard ; beta>1 -> disentanglement
+
+training:
+  epochs: 200
+  batch_size: 256
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  warmup_epochs: 10
+  early_stopping_patience: 15
+  grad_clip_norm: 5.0
+  optimizer: adam
+
+scoring:
+  method: reconstruction_error  # reconstruction_error | reconstruction_probability
+  mc_samples: 10                # nombre de tirages si reconstruction_probability
+  threshold_percentile: 99

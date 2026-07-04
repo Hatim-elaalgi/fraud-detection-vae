@@ -1,0 +1,4 @@
+model,dataset,n_samples,n_fraud,fraud_rate,auc_roc,auc_pr,precision,recall,f1,threshold,total_cost
+Isolation Forest,Kaggle CCF (test),42722,52,0.001217,0.909116,0.049654,0.095238,0.269231,0.140704,0.695609,5966.0
+VAE,Kaggle CCF (test),42722,52,0.001217,0.907699,0.1139,0.191667,0.442308,0.267442,155.795826,4508.0
+LSTM-AE,PaySim (test),115834,460,0.003971,0.853908,0.052741,0.089962,0.206522,0.12533,0.060859,143460470.0

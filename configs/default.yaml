@@ -1,0 +1,27 @@
+# Configuration par défaut, partagée par tous les modèles et scripts.
+# Les configs spécifiques (vae.yaml, iforest.yaml, lstm_ae.yaml) en héritent
+# conceptuellement et surchargent uniquement les sections "model" et "training".
+
+seed: 42
+
+paths:
+  data_raw: data/raw
+  data_processed: data/processed
+  data_sequences: data/sequences
+  checkpoints: checkpoints
+  reports: reports
+
+dataset:
+  name: ccf  # ccf | paysim | ieee-cis
+  target_column: Class
+  test_size: 0.2
+  val_size: 0.1
+  fraud_rate: 0.0017
+
+device:
+  use_cuda: true
+  gpu_name: "GTX 1650 Ti"
+
+logging:
+  mlflow_tracking_uri: "http://localhost:5000"
+  log_level: INFO

@@ -1,0 +1,23 @@
+# Configuration Isolation Forest — étendue de default.yaml.
+# Chargé par src/training/train_iforest.py qui le fusionne avec default.yaml.
+
+model:
+  name: isolation_forest
+  n_estimators: 100
+  max_samples: 256       # psi, cf. Liu et al. 2012
+  contamination: auto
+  max_features: 1.0
+  random_state: 42
+
+scoring:
+  threshold: 0.6
+
+training:
+  output_filename: model.joblib   # sauvegardé sous paths.checkpoints/iforest/
+  param_grid:
+    n_estimators: [100, 200, 300]
+    max_samples: ["auto", 256, 512]
+    contamination: [0.001, 0.0017, 0.005]
+
+mlflow:
+  experiment_name: fraud-detection/isolation-forest

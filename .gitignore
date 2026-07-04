@@ -1,0 +1,74 @@
+# --- Python standard ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+ENV/
+
+# Outils de qualité / cache
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# --- Données du projet ---
+# On garde la structure (.gitkeep) mais pas le contenu téléchargé/généré
+data/*/*
+!data/*/.gitkeep
+data/raw/ieee-cis/*
+!data/raw/ieee-cis/.gitkeep
+
+# Exception : échantillon de démo du dashboard (petit, nécessaire au
+# fonctionnement du dashboard livré — pas régénérable par un script inclus).
+!data/demo/*
+
+# --- Checkpoints de modèles ---
+checkpoints/*/*.pth
+checkpoints/*/*.pkl
+checkpoints/*/*.joblib
+
+# --- Secrets ---
+.env
+
+# --- MLflow ---
+.mlruns/
+mlruns/
+mlflow.db
+
+# --- Rapports générés ---
+reports/final_pdf/*.pdf
+
+# --- Streamlit ---
+# Le thème (.streamlit/config.toml) est versionné : nécessaire au rendu
+# correct du dashboard livré. Seuls les secrets locaux sont ignorés.
+.streamlit/secrets.toml

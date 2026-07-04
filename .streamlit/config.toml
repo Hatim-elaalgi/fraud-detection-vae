@@ -1,0 +1,16 @@
+# Thème du dashboard Streamlit — identité "banque / fraude" (fond sombre,
+# accent doré, rouge réservé aux alertes via st.error/badges custom).
+#
+# Emplacement : Streamlit résout .streamlit/config.toml relatif au CWD au
+# lancement de `streamlit run`, pas au dossier du script. `make dashboard`
+# lance `streamlit run src/dashboard/app.py` depuis la racine du projet,
+# donc CE fichier (racine) est celui effectivement chargé. Une copie
+# identique existe dans src/dashboard/.streamlit/config.toml pour le cas où
+# le dashboard est lancé directement depuis ce dossier (cwd différent).
+[theme]
+base                     = "dark"
+primaryColor             = "#D4AF37"   # doré — boutons, widgets actifs, sélections
+backgroundColor          = "#0F1117"   # fond principal, quasi-noir
+secondaryBackgroundColor = "#1C1F26"   # sidebar, cartes, conteneurs
+textColor                = "#EAEAEA"
+font                     = "sans serif"

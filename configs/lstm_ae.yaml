@@ -1,0 +1,31 @@
+# Configuration spécifique au LSTM-Autoencoder. Hérite de default.yaml.
+
+model:
+  name: lstm_ae
+  input_size: 32         # ajusté automatiquement selon le dataset (32 pour CCF)
+  hidden_size: 64        # dimension de l'état caché LSTM
+  latent_dim: 16         # goulot d'étranglement (Bottleneck)
+  num_layers: 1
+  dropout: 0.0
+  reverse_output: true   # reconstruction en ordre inversé (Srivastava et al. 2015)
+
+sequence:
+  strategy: sliding_window  # sliding_window | per_user
+  length: 10             # seq_len T
+  stride: 1              # pas de la fenêtre glissante
+
+training:
+  epochs: 300
+  batch_size: 128
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  optimizer: adam
+  grad_clip_norm: 5.0
+  early_stopping_patience: 20
+
+mlflow:
+  experiment_name: fraud-detection/lstm-ae
+
+scoring:
+  granularity: sequence  # sequence | timestep
+  threshold_percentile: 99

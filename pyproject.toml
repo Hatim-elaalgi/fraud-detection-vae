@@ -1,0 +1,81 @@
+[project]
+name = "fraud-detection-vae"
+version = "0.1.0"
+description = "PFE — Détection de fraude bancaire par modèles d'anomalies : Isolation Forest, VAE, LSTM-Autoencoder"
+authors = [{ name = "Sohaib El Khatab" }]
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["fraud-detection", "anomaly-detection", "vae", "isolation-forest", "lstm"]
+
+# ---------------------------------------------------------------------------
+# Black
+# ---------------------------------------------------------------------------
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+include = '\.pyi?$'
+
+# ---------------------------------------------------------------------------
+# Ruff — linter + import sorter (remplace flake8 + isort)
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "W",    # pycodestyle warnings
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "COM",  # flake8-commas
+]
+ignore = [
+    "E501",   # line too long — géré par black
+    "COM812", # trailing comma — conflit avec black
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]   # assert autorisé dans les tests
+
+# ---------------------------------------------------------------------------
+# Mypy
+# ---------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.11"
+strict = false
+warn_return_any = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+disable_error_code = ["import-untyped"]
+exclude = ["notebooks/", "docs/"]
+
+# ---------------------------------------------------------------------------
+# Pytest
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=src --cov-report=term-missing --cov-report=html"
+
+# ---------------------------------------------------------------------------
+# Coverage
+# ---------------------------------------------------------------------------
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "tests/*",
+    "src/dashboard/*",   # testé via Streamlit, pas pytest
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 0   # relever progressivement à mesure que les tests s'accumulent

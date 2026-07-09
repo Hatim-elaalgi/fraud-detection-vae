@@ -1,56 +1,34 @@
 # =============================================================================
-# requirements.txt — Dépendances de PRODUCTION
-# Python cible : 3.11+
-# Installer   : pip install -r requirements.txt
+# requirements.txt — Dépendances d'EXÉCUTION (dashboard + bibliothèque src/)
 #
-# ⚠️  PyTorch avec support CUDA 12.1 (GTX 1650 Ti, Compute Capability 7.5) :
-#   pip install torch>=2.2.0 torchvision --index-url https://download.pytorch.org/whl/cu121
-#   (remplace les lignes torch/torchvision ci-dessous si CUDA requis)
+# Jeu minimal, CPU uniquement, adapté à l'hébergement gratuit
+# (Streamlit Community Cloud / Hugging Face Spaces). L'index CPU de PyTorch
+# évite de télécharger les lourdes wheels CUDA inutiles en hébergement.
+#
+#   pip install -r requirements.txt
+#
+# Pour l'entraînement / les notebooks (MLflow, Kaggle, Hydra, GPU, etc.),
+# voir requirements-dev.txt.
 # =============================================================================
+--extra-index-url https://download.pytorch.org/whl/cpu
 
-# --- Deep Learning -----------------------------------------------------------
-torch>=2.12.0,<3.0           # 2.12+ requis pour Python 3.13 ; installer avec cu126 (voir docs/03_setup/system_audit.md)
-torchvision                  # version automatiquement alignée sur torch par le dépôt cu126
+# --- Deep Learning (CPU) -----------------------------------------------------
+torch>=2.2
 
-# --- ML classique et déséquilibre --------------------------------------------
-scikit-learn>=1.3.0,<2.0
-imbalanced-learn>=0.12.0     # SMOTE, RandomOverSampler, etc.
+# --- ML classique ------------------------------------------------------------
+scikit-learn>=1.3.0
+scipy>=1.11.0
+joblib>=1.3.0
 
 # --- Data --------------------------------------------------------------------
-pandas>=2.0.0,<3.0
-numpy>=1.26.0,<2.0           # <2.0 pour compatibilité torch 2.2 / shap / captum
-polars>=1.0.0                # manipulation DataFrame performante (Arrow-native)
-pyarrow>=14.0.0              # backend Parquet pour pandas/polars
+pandas>=2.0.0
+numpy>=1.26.0
+pyarrow>=14.0.0
 
-# --- Datasets ----------------------------------------------------------------
-kaggle>=1.6.0                # CLI + API Kaggle (CCF, IEEE-CIS)
+# --- Explicabilité -----------------------------------------------------------
+shap>=0.43.0
 
-# --- Visualisation -----------------------------------------------------------
+# --- Visualisation & dashboard -----------------------------------------------
 matplotlib>=3.8.0
-seaborn>=0.13.0
-plotly>=5.18.0               # graphiques interactifs (aussi utilisé dans le dashboard)
-
-# --- Réduction de dimensionalité ---------------------------------------------
-umap-learn>=0.5.6            # projection 2D pour visualisation espace latent VAE
-
-# --- Explicabilité (LIVRABLE) ------------------------------------------------
-shap>=0.43.0,<1.0            # SHAP values : KernelExplainer (VAE), TreeExplainer (IF)
-captum>=0.7.0                # Attribution PyTorch (Integrated Gradients, GradSHAP)
-
-# --- Dashboard (LIVRABLE) ----------------------------------------------------
+plotly>=5.18.0
 streamlit>=1.30.0
-streamlit-aggrid>=1.0.0      # tableau interactif des transactions suspectes
-# plotly déjà listé dans Visualisation
-
-# --- Tracking expérimental ---------------------------------------------------
-mlflow>=2.9.0                # logging des métriques, hyperparamètres, artefacts
-
-# --- Configuration -----------------------------------------------------------
-hydra-core>=1.3.0            # gestion des configs YAML avec override CLI
-omegaconf>=2.3.0             # backend de Hydra (DictConfig, ListConfig)
-python-dotenv>=1.0.0         # chargement de .env (KAGGLE_KEY, MLFLOW_TRACKING_URI)
-
-# --- Notebooks ---------------------------------------------------------------
-jupyter>=1.0.0
-ipykernel>=6.29.0
-ipywidgets>=8.1.0            # widgets interactifs dans les notebooks

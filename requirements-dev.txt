@@ -1,10 +1,47 @@
 # =============================================================================
-# requirements-dev.txt — Dépendances de DÉVELOPPEMENT
+# requirements-dev.txt — Dépendances de DÉVELOPPEMENT / ENTRAÎNEMENT
 # Python cible : 3.11+
 # Installer   : pip install -r requirements-dev.txt
 # (inclut automatiquement requirements.txt via -r ci-dessous)
+#
+# Note : requirements.txt ne contient que le strict nécessaire à l'EXÉCUTION du
+# dashboard (hébergement gratuit, CPU). Les dépendances d'entraînement, de suivi
+# d'expériences et des notebooks sont regroupées ici.
 # =============================================================================
 -r requirements.txt
+
+# --- Deep Learning : variante GPU (optionnelle) ------------------------------
+# Pour entraîner sur GPU (ex. GTX 1650 Ti, CUDA 12.6), remplacer torch CPU par :
+#   pip install "torch>=2.12" torchvision --index-url https://download.pytorch.org/whl/cu126
+torchvision
+
+# --- Entraînement / ré-échantillonnage ---------------------------------------
+imbalanced-learn>=0.12.0     # SMOTE, RandomOverSampler, etc.
+
+# --- Data (outils avancés) ---------------------------------------------------
+polars>=1.0.0                # manipulation DataFrame performante (Arrow-native)
+kaggle>=1.6.0                # CLI + API Kaggle (téléchargement CCF, IEEE-CIS)
+
+# --- Visualisation avancée ---------------------------------------------------
+seaborn>=0.13.0
+umap-learn>=0.5.6            # projection 2D de l'espace latent VAE (notebook 08)
+
+# --- Explicabilité (compléments) ---------------------------------------------
+captum>=0.7.0                # attribution PyTorch (Integrated Gradients, GradSHAP)
+
+# --- Dashboard (composant optionnel) -----------------------------------------
+streamlit-aggrid>=1.0.0      # tableau interactif (non requis par les pages actuelles)
+
+# --- Suivi expérimental & configuration --------------------------------------
+mlflow>=2.9.0                # logging métriques, hyperparamètres, artefacts
+hydra-core>=1.3.0            # gestion des configs YAML avec override CLI
+omegaconf>=2.3.0             # backend de Hydra (DictConfig, ListConfig)
+python-dotenv>=1.0.0         # chargement de .env (KAGGLE_KEY, MLFLOW_TRACKING_URI)
+
+# --- Notebooks ---------------------------------------------------------------
+jupyter>=1.0.0
+ipykernel>=6.29.0
+ipywidgets>=8.1.0            # widgets interactifs dans les notebooks
 
 # --- Qualité de code ---------------------------------------------------------
 black>=24.0.0                # formateur de code

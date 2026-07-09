@@ -36,9 +36,15 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 from src.explainability.shap_utils import vae_score_fn
-from src.training.train_iforest import _CCF_FEATURE_COLS
 
-FEATURE_COLS: list[str] = _CCF_FEATURE_COLS
+# Colonnes de features CCF (V1..V28 + variables d'ingénierie), définies
+# localement pour NE PAS importer src.training (qui dépend de mlflow/yaml,
+# absents de l'environnement d'exécution léger du dashboard en hébergement).
+# Identique à ``_CCF_FEATURE_COLS`` de ``src/training/train_iforest.py``.
+FEATURE_COLS: list[str] = (
+    [f"V{i}" for i in range(1, 29)]
+    + ["Amount_log", "Hour", "Hour_sin", "Hour_cos"]
+)
 
 
 def score_transaction(
